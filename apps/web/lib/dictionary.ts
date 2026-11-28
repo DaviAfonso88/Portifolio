@@ -44,7 +44,7 @@ export interface Dictionary {
     ctaProjects: string;
     ctaContact: string;
     photoAlt: string;
-    facts: { label: string; value: string }[];
+    facts: { label: string; value: string; href?: string }[];
     featuredTitle: string;
     allProjectsLink: string;
     aiTitleLines: string[];
@@ -71,6 +71,7 @@ export interface Dictionary {
   experiences: {
     headline: string;
     positions: {
+      id?: string;
       period: string;
       company: string;
       role: string;
@@ -81,6 +82,20 @@ export interface Dictionary {
     }[];
     educationTitle: string;
     education: { period: string; title: string; institution: string }[];
+  };
+  infrastructure: {
+    metaTitle: string;
+    metaDescription: string;
+    headline: string;
+    intro: string;
+    ctaContact: string;
+    ctaExperience: string;
+    supportTitle: string;
+    operationsTitle: string;
+    operationsIntro: string;
+    operations: { title: string; context: string; description: string }[];
+    skillsTitle: string;
+    skills: { title: string; items: string; evidence: string }[];
   };
   projects: {
     headline: string;
@@ -268,6 +283,7 @@ const dictionaries: Record<string, Dictionary> = {
       photoAlt: 'Foto de Davi Afonso',
       facts: [
         { label: 'Hoje', value: 'Analista Desenvolvedor Júnior na Rumo Soluções' },
+        { label: 'Infraestrutura', value: 'Suporte técnico e redes na SEJUSP-MG', href: '/infraestrutura' },
         { label: 'Estudando', value: 'Pós-graduação em Arquitetura de Software com IA' },
         { label: 'Stack', value: 'C#, .NET, React, Next.js, TypeScript, Node.js, PostgreSQL, Docker, Azure' },
         { label: 'Base', value: 'Lagoa Santa, MG. Remoto ou híbrido' },
@@ -286,7 +302,7 @@ const dictionaries: Record<string, Dictionary> = {
     about: {
       headline: 'Sobre mim',
       paragraphs: [
-        'Sou Bacharel em Sistemas de Informação pela UNA e trabalho como Analista Desenvolvedor Júnior na Rumo Soluções, onde construo e mantenho sistemas em .NET e React, APIs e robôs de coleta de dados.',
+        'Sou Bacharel em Sistemas de Informação pela UNA e trabalho como Analista Desenvolvedor Júnior na Rumo Soluções, onde construo e mantenho sistemas em .NET e React, APIs e robôs de coleta de dados. Antes da Rumo, fiz estágio de helpdesk na SEJUSP-MG.',
         'Acredito que a IA potencializa a minha carreira, mas ela só multiplica o que eu já sei. Por isso sigo estudando código e curso pós-graduação em Arquitetura de Software com IA no Full Stack Club: a IA escreve cada vez mais código, e quero ser quem define como o sistema é desenhado, testado e mantido.',
         'Fora da empresa, desenvolvo projetos para a comunidade, como o portal e o controle de estoque da Primeira Igreja Batista em Lagoa Santa e o site do Lar de Idosos Recanto Vida.',
       ],
@@ -300,7 +316,7 @@ const dictionaries: Record<string, Dictionary> = {
       milestones: [
         { year: '2021', description: 'Início da graduação em Sistemas de Informação.' },
         { year: '2023', description: 'Primeiros projetos em C# e .NET.' },
-        { year: '2024', description: 'Site da juventude da Primeira Igreja Batista em Lagoa Santa.' },
+        { year: '2024', description: 'Estágio de helpdesk na SEJUSP-MG e site da juventude da Primeira Igreja Batista em Lagoa Santa.' },
         { year: '2025', description: 'Conclusão do bacharelado na UNA, início do estágio em desenvolvimento web na Rumo Soluções, sistema de almoxarifado para a igreja e site do Lar de Idosos Recanto Vida.' },
         { year: '2026', description: 'Efetivado como Analista Desenvolvedor Júnior na Rumo Soluções, sistema de ordens de serviço da CRC Equipamentos e portal da igreja em produção, treinamentos de IA para a empresa e início da pós-graduação.' },
       ],
@@ -313,6 +329,8 @@ const dictionaries: Record<string, Dictionary> = {
         { title: 'Frontend', items: 'React, Next.js, TypeScript, Tailwind CSS, TanStack Query, shadcn/ui' },
         { title: 'Bancos de dados', items: 'PostgreSQL, SQL Server, MongoDB, MySQL, Supabase' },
         { title: 'Infra e entrega', items: 'Docker, Azure, Azure DevOps, GitHub Actions, Nginx, VPS, Vercel' },
+        { title: 'Redes e suporte', items: 'TCP/IP, DHCP, DNS, gateway e proxy, Active Directory, PsExec, imagens de sistema padronizadas, manutenção de computadores, impressoras e leitores biométricos' },
+        { title: 'Monitoramento', items: 'Grafana, Prometheus, logs e indicadores de execução' },
         { title: 'Testes', items: 'xUnit, Vitest, Pest, Playwright' },
         { title: 'Automação', items: 'Puppeteer, Azure Service Bus, SignalR' },
       ],
@@ -359,6 +377,25 @@ const dictionaries: Record<string, Dictionary> = {
           technologies: ['.NET', 'C#', 'React', 'TypeScript', 'JavaScript', 'Entity Framework', 'SQL Server', 'MySQL', 'PostgreSQL', 'Docker', 'Nginx', 'Azure DevOps'],
         },
         {
+          id: 'sejusp',
+          period: 'set. 2024 — jul. 2025',
+          company: 'SEJUSP-MG · Secretaria de Estado de Justiça e Segurança Pública',
+          role: 'Estagiário de Helpdesk',
+          regime: 'Estágio · Cidade Administrativa, Belo Horizonte, MG',
+          summary: 'Gestão de ativos e suporte técnico na Cidade Administrativa e nas unidades prisionais de Minas Gerais.',
+          highlights: [
+            'Administração do Active Directory: contas de usuário, grupos, permissões e pastas de rede.',
+            'Configuração de rede das estações: endereço IP fixo ou por DHCP, DNS, gateway e proxy.',
+            'Suporte técnico remoto e local a vários setores, com o PsExec para executar comandos nas máquinas a distância.',
+            'Imagens de sistema operacional padronizadas para máquinas Intel, AMD e minicomputadores, que encurtaram a preparação de cada equipamento novo.',
+            'Montagem, configuração e manutenção preventiva e corretiva de computadores, impressoras e leitores biométricos.',
+            'Formulários digitais no sistema de chamados, para cada solicitação chegar categorizada ao setor certo, e melhorias na gestão de ativos e no fluxo de atendimento.',
+            'Planilhas no Excel para controle de estoque, remanejamento de máquinas e desbloqueio de pontos de rede.',
+            'Manuais para os usuários, prevenindo os erros que levam ao bloqueio de senha.',
+          ],
+          technologies: ['Active Directory', 'TCP/IP', 'DHCP', 'DNS', 'PsExec', 'Windows', 'Excel'],
+        },
+        {
           period: '2023 — Atual',
           company: 'Projetos independentes',
           role: 'Desenvolvedor Full Stack',
@@ -377,6 +414,74 @@ const dictionaries: Record<string, Dictionary> = {
       education: [
         { period: 'Em andamento', title: 'Pós-graduação em Arquitetura de Software com IA', institution: 'Full Stack Club' },
         { period: '2025', title: 'Bacharelado em Sistemas de Informação', institution: 'UNA' },
+      ],
+    },
+    infrastructure: {
+      metaTitle: 'Infraestrutura, suporte e redes',
+      metaDescription:
+        'Experiência de Davi Afonso com suporte técnico, Active Directory e configuração de rede na SEJUSP-MG, e com servidores, proxies, DNS e monitoramento na Rumo Soluções.',
+      headline: 'Infraestrutura, suporte e redes',
+      intro:
+        'Fiz estágio de helpdesk na SEJUSP-MG, com suporte técnico e configuração de rede para a Cidade Administrativa e as unidades prisionais do estado. Hoje sou desenvolvedor, e boa parte do meu trabalho continua sendo infraestrutura: servidores, proxies, DNS e o monitoramento dos robôs de coleta.',
+      ctaContact: 'Falar comigo',
+      ctaExperience: 'Ver experiência completa',
+      supportTitle: 'Suporte e redes na SEJUSP-MG',
+      operationsTitle: 'O que opero hoje',
+      operationsIntro: 'Infraestrutura que mantenho em produção, no trabalho e em projetos próprios.',
+      operations: [
+        {
+          title: 'Servidores e containers',
+          context: 'Rumo Soluções',
+          description: 'Administração de servidores e ambientes Docker: publicação das aplicações, configuração do Nginx e suporte à infraestrutura.',
+        },
+        {
+          title: 'Proxies dos robôs de coleta',
+          context: 'Rumo Soluções · Datacar',
+          description: 'Configuração e manutenção dos proxies HTTP e SOCKS por onde os robôs de coleta acessam os sites, incluindo um provedor de proxies residenciais pagos, e diagnóstico das falhas de conexão e de túnel.',
+        },
+        {
+          title: 'Monitoramento dos robôs',
+          context: 'Rumo Soluções · Datacar',
+          description: 'Plataforma que agenda e monitora 40 robôs e serviços de coleta, com controle de execução, indicadores e logs.',
+        },
+        {
+          title: 'DNS, e-mail e HTTPS',
+          context: 'Projetos próprios',
+          description: 'Hospedagem, domínios e e-mails do site do Lar de Idosos Recanto Vida. Neste site, os registros SPF, DKIM e DMARC que autenticam os e-mails do formulário de contato, e HTTPS com HSTS.',
+        },
+      ],
+      skillsTitle: 'Competências',
+      skills: [
+        {
+          title: 'Redes',
+          items: 'TCP/IP, endereçamento IP e DHCP, DNS, gateway, proxies HTTP, SOCKS e residenciais',
+          evidence: 'Configuração das estações na SEJUSP-MG, proxies dos robôs na Rumo e DNS dos sites que mantenho.',
+        },
+        {
+          title: 'Diretório e suporte',
+          items: 'Active Directory, pastas de rede, PsExec, sistema de chamados',
+          evidence: 'Contas, grupos e permissões, e suporte remoto e local na SEJUSP-MG.',
+        },
+        {
+          title: 'Estações e equipamentos',
+          items: 'Imagens de sistema padronizadas, computadores, impressoras, leitores biométricos',
+          evidence: 'Imagens para máquinas Intel, AMD e minicomputadores, e manutenção preventiva e corretiva na SEJUSP-MG.',
+        },
+        {
+          title: 'Servidores e entrega',
+          items: 'Docker, Nginx, VPS, Azure, Azure DevOps, GitHub Actions, Vercel',
+          evidence: 'Servidores e pipelines na Rumo e hospedagem dos meus projetos.',
+        },
+        {
+          title: 'Monitoramento',
+          items: 'Grafana, Prometheus, logs e indicadores de execução',
+          evidence: 'Na pós-graduação, Grafana e Prometheus para monitorar um pool de requisições em testes de carga. Na Rumo, o monitoramento dos robôs de coleta.',
+        },
+        {
+          title: 'Automação',
+          items: 'C#, .NET, Node.js, Excel',
+          evidence: 'Robôs e serviços na Rumo, e planilhas de controle de estoque e de pontos de rede na SEJUSP-MG.',
+        },
       ],
     },
     projects: {
@@ -1031,6 +1136,7 @@ const dictionaries: Record<string, Dictionary> = {
       photoAlt: 'Photo of Davi Afonso',
       facts: [
         { label: 'Now', value: 'Junior Developer Analyst at Rumo Soluções' },
+        { label: 'Infrastructure', value: 'IT support and networking at SEJUSP-MG', href: '/infraestrutura' },
         { label: 'Studying', value: 'Postgraduate course in Software Architecture with AI' },
         { label: 'Stack', value: 'C#, .NET, React, Next.js, TypeScript, Node.js, PostgreSQL, Docker, Azure' },
         { label: 'Based in', value: 'Lagoa Santa, Brazil. Remote or hybrid' },
@@ -1049,7 +1155,7 @@ const dictionaries: Record<string, Dictionary> = {
     about: {
       headline: 'About me',
       paragraphs: [
-        'I hold a Bachelor’s degree in Information Systems from UNA and work as a Junior Developer Analyst at Rumo Soluções, where I build and maintain .NET and React systems, APIs and data collection bots.',
+        'I hold a Bachelor’s degree in Information Systems from UNA and work as a Junior Developer Analyst at Rumo Soluções, where I build and maintain .NET and React systems, APIs and data collection bots. Before Rumo, I was a helpdesk intern at SEJUSP-MG.',
         'I believe AI amplifies my career, but it only multiplies what I already know. That’s why I keep studying code and am taking a postgraduate course in Software Architecture with AI at Full Stack Club: AI writes more and more of the code, and I want to be the person who decides how a system is designed, tested and maintained.',
         'Outside the company, I build projects for my community, such as the website and the inventory system of Primeira Igreja Batista em Lagoa Santa, a local church, and the website of the Recanto Vida care home.',
       ],
@@ -1063,7 +1169,7 @@ const dictionaries: Record<string, Dictionary> = {
       milestones: [
         { year: '2021', description: 'Started my degree in Information Systems.' },
         { year: '2023', description: 'First projects in C# and .NET.' },
-        { year: '2024', description: 'Website for the youth group of Primeira Igreja Batista em Lagoa Santa.' },
+        { year: '2024', description: 'Helpdesk internship at SEJUSP-MG and the website for the youth group of Primeira Igreja Batista em Lagoa Santa.' },
         { year: '2025', description: 'Finished my degree at UNA, started a web development internship at Rumo Soluções, and built an inventory system for the church and the website of the Recanto Vida care home.' },
         { year: '2026', description: 'Promoted to Junior Developer Analyst at Rumo Soluções, the CRC Equipamentos work order system and the church website in production, AI training for the company, and the start of my postgraduate course.' },
       ],
@@ -1076,6 +1182,8 @@ const dictionaries: Record<string, Dictionary> = {
         { title: 'Frontend', items: 'React, Next.js, TypeScript, Tailwind CSS, TanStack Query, shadcn/ui' },
         { title: 'Databases', items: 'PostgreSQL, SQL Server, MongoDB, MySQL, Supabase' },
         { title: 'Infrastructure', items: 'Docker, Azure, Azure DevOps, GitHub Actions, Nginx, VPS, Vercel' },
+        { title: 'Networking and support', items: 'TCP/IP, DHCP, DNS, gateway and proxy, Active Directory, PsExec, standardized system images, maintenance of computers, printers and biometric readers' },
+        { title: 'Monitoring', items: 'Grafana, Prometheus, logs and run indicators' },
         { title: 'Testing', items: 'xUnit, Vitest, Pest, Playwright, TestSprite' },
         { title: 'Automation', items: 'Puppeteer, Azure Service Bus, SignalR' },
       ],
@@ -1122,6 +1230,25 @@ const dictionaries: Record<string, Dictionary> = {
           technologies: ['.NET', 'C#', 'React', 'TypeScript', 'JavaScript', 'Entity Framework', 'SQL Server', 'MySQL', 'PostgreSQL', 'Docker', 'Nginx', 'Azure DevOps'],
         },
         {
+          id: 'sejusp',
+          period: 'Sep 2024 — Jul 2025',
+          company: 'SEJUSP-MG · Minas Gerais Department of Justice and Public Security',
+          role: 'Helpdesk Intern',
+          regime: 'Internship · Cidade Administrativa, Belo Horizonte, Brazil',
+          summary: 'IT asset management and technical support at Cidade Administrativa, the Minas Gerais state government complex, and at the state’s prison units.',
+          highlights: [
+            'Active Directory administration: user accounts, groups, permissions and network shares.',
+            'Network configuration of workstations: static or DHCP addressing, DNS, gateway and proxy.',
+            'Remote and on-site technical support for several departments, using PsExec to run commands on machines remotely.',
+            'Standardized operating system images for Intel, AMD and mini PC machines, which shortened the setup of each new device.',
+            'Assembly, configuration, and preventive and corrective maintenance of computers, printers and biometric readers.',
+            'Digital forms in the ticketing system so each request reaches the right team already categorized, plus improvements to asset management and the support workflow.',
+            'Excel spreadsheets to track inventory, machine reallocation and network port activation.',
+            'User guides that prevent the mistakes that lead to locked passwords.',
+          ],
+          technologies: ['Active Directory', 'TCP/IP', 'DHCP', 'DNS', 'PsExec', 'Windows', 'Excel'],
+        },
+        {
           period: '2023 — Present',
           company: 'Independent projects',
           role: 'Full Stack Developer',
@@ -1140,6 +1267,74 @@ const dictionaries: Record<string, Dictionary> = {
       education: [
         { period: 'In progress', title: 'Postgraduate course in Software Architecture with AI', institution: 'Full Stack Club' },
         { period: '2025', title: 'Bachelor’s degree in Information Systems', institution: 'UNA' },
+      ],
+    },
+    infrastructure: {
+      metaTitle: 'Infrastructure, support and networking',
+      metaDescription:
+        'Davi Afonso’s experience with IT support, Active Directory and network configuration at SEJUSP-MG, and with servers, proxies, DNS and monitoring at Rumo Soluções.',
+      headline: 'Infrastructure, support and networking',
+      intro:
+        'I was a helpdesk intern at SEJUSP-MG, providing technical support and network configuration for the Minas Gerais state government complex and the state’s prison units. Today I’m a developer, and a good part of my work is still infrastructure: servers, proxies, DNS and monitoring for the data collection bots.',
+      ctaContact: 'Get in touch',
+      ctaExperience: 'View full experience',
+      supportTitle: 'Support and networking at SEJUSP-MG',
+      operationsTitle: 'What I run today',
+      operationsIntro: 'Infrastructure I keep running in production, at work and in my own projects.',
+      operations: [
+        {
+          title: 'Servers and containers',
+          context: 'Rumo Soluções',
+          description: 'Administration of servers and Docker environments: application deployment, Nginx configuration and infrastructure support.',
+        },
+        {
+          title: 'Proxies for the data collection bots',
+          context: 'Rumo Soluções · Datacar',
+          description: 'Configuration and maintenance of the HTTP and SOCKS proxies the data collection bots use to reach websites, including a paid residential proxy provider, and diagnosis of connection and tunnel failures.',
+        },
+        {
+          title: 'Bot monitoring',
+          context: 'Rumo Soluções · Datacar',
+          description: 'A platform that schedules and monitors 40 data collection bots and services, with run controls, indicators and logs.',
+        },
+        {
+          title: 'DNS, email and HTTPS',
+          context: 'Own projects',
+          description: 'Hosting, domains and email for the Recanto Vida care home website. On this site, the SPF, DKIM and DMARC records that authenticate the contact form emails, and HTTPS with HSTS.',
+        },
+      ],
+      skillsTitle: 'Skills',
+      skills: [
+        {
+          title: 'Networking',
+          items: 'TCP/IP, IP addressing and DHCP, DNS, gateway, HTTP, SOCKS and residential proxies',
+          evidence: 'Workstation configuration at SEJUSP-MG, bot proxies at Rumo, and DNS for the websites I maintain.',
+        },
+        {
+          title: 'Directory and support',
+          items: 'Active Directory, network shares, PsExec, ticketing system',
+          evidence: 'Accounts, groups and permissions, plus remote and on-site support at SEJUSP-MG.',
+        },
+        {
+          title: 'Workstations and devices',
+          items: 'Standardized system images, computers, printers, biometric readers',
+          evidence: 'Images for Intel, AMD and mini PC machines, and preventive and corrective maintenance at SEJUSP-MG.',
+        },
+        {
+          title: 'Servers and delivery',
+          items: 'Docker, Nginx, VPS, Azure, Azure DevOps, GitHub Actions, Vercel',
+          evidence: 'Servers and pipelines at Rumo, and hosting for my own projects.',
+        },
+        {
+          title: 'Monitoring',
+          items: 'Grafana, Prometheus, logs and run indicators',
+          evidence: 'In my postgraduate course, Grafana and Prometheus to monitor a request pool during load tests. At Rumo, monitoring for the data collection bots.',
+        },
+        {
+          title: 'Automation',
+          items: 'C#, .NET, Node.js, Excel',
+          evidence: 'Bots and services at Rumo, and spreadsheets to track inventory and network ports at SEJUSP-MG.',
+        },
       ],
     },
     projects: {

@@ -8,6 +8,7 @@ const PUBLIC_ROUTES = [
   '/pt-BR/contato',
   '/pt-BR/sobre',
   '/pt-BR/experiencias',
+  '/pt-BR/infraestrutura',
   '/pt-BR/projetos',
   '/pt-BR/como-trabalho',
   '/pt-BR/privacidade',

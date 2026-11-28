@@ -44,7 +44,18 @@ export default async function HomePage({ params }: HomePageProps) {
               {dict.home.facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col gap-0.5">
                   <dt className="text-[13px] text-ink-3">{fact.label}</dt>
-                  <dd className="text-[15px] leading-[1.5] text-ink text-pretty">{fact.value}</dd>
+                  <dd className="text-[15px] leading-[1.5] text-ink text-pretty">
+                    {fact.href ? (
+                      <Link
+                        href={`/${locale}${fact.href}`}
+                        className="text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent"
+                      >
+                        {fact.value}
+                      </Link>
+                    ) : (
+                      fact.value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
