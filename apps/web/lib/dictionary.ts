@@ -324,7 +324,7 @@ const dictionaries: Record<string, Dictionary> = {
       stackGroups: [
         { title: 'Arquitetura', items: 'Clean Architecture, DDD, arquitetura hexagonal, monolito modular, ADRs, OpenAPI, APIs REST, JWT, permissões por perfil' },
         { title: 'Escalabilidade e desempenho', items: 'Escalabilidade vertical e horizontal, cache distribuído, load balancer, índices, paginação' },
-        { title: 'IA', items: 'Spec-Driven Development (SDD) com Spec Kit, Harness Engineering, orquestração de agentes e subagentes, Claude Code, OpenAI Codex, OpenCode, Kiro, MCP, Context7, Serena, TestSprite, integração com OpenAI e Gemini' },
+        { title: 'IA', items: 'Spec-Driven Development (SDD) com Spec Kit, Harness Engineering, orquestração de agentes e subagentes, Claude Code, OpenAI Codex, OpenCode, Kiro, MCP, Context7, Serena, TestSprite, integração com OpenAI e Gemini, RAG, embeddings e fine-tuning' },
         { title: 'Backend', items: 'C#, .NET, ASP.NET Core, Entity Framework Core, Node.js, Fastify, PHP, Laravel' },
         { title: 'Frontend', items: 'React, Next.js, TypeScript, Tailwind CSS, TanStack Query, shadcn/ui' },
         { title: 'Bancos de dados', items: 'PostgreSQL, SQL Server, MongoDB, MySQL, Supabase' },
@@ -580,6 +580,11 @@ const dictionaries: Record<string, Dictionary> = {
               title: 'IA só para o que sobra',
               desc: 'O modelo entra apenas nos empates que as regras não resolvem, e a decisão vira uma regra que pode ser auditada.',
               tradeoff: 'as regras criadas pela IA precisam de acompanhamento.',
+            },
+            {
+              title: 'Embeddings avaliados e deixados para depois',
+              desc: 'Embeddings com similaridade de cosseno foram avaliados para os empates e mantidos como alternativa futura. São mais baratos e determinísticos, mas resolvem menos: separar versões como Comfortline e Highline é justamente o que o cálculo dos termos que distinguem as versões de cada família já faz melhor.',
+              tradeoff: 'cada consulta ao assistente custa mais do que custaria com embeddings.',
             },
           ],
           result: 'Milhares de ofertas por dia passam pelo algoritmo novo, e cada decisão pode ser auditada.',
@@ -936,7 +941,7 @@ const dictionaries: Record<string, Dictionary> = {
         { topic: 'Contrato OpenAPI com cliente gerado por Orval', where: 'Sistema de Ordens de Serviço e FIT.AI' },
         { topic: 'Índices de banco de dados e paginação', where: 'Sistema de Ordens de Serviço, Matching FIPE e Portal PIBLS' },
       ],
-      appliedExtra: 'Também tenho conhecimento em escalabilidade vertical e horizontal, cache distribuído e load balancer.',
+      appliedExtra: 'Também tenho conhecimento em escalabilidade vertical e horizontal, cache distribuído e load balancer, e em RAG, embeddings e fine-tuning de modelos de IA.',
       proofTitle: 'Onde esse método já rodou',
       proof: [
         {
@@ -1177,7 +1182,7 @@ const dictionaries: Record<string, Dictionary> = {
       stackGroups: [
         { title: 'Architecture', items: 'Clean Architecture, DDD, hexagonal architecture, modular monolith, ADRs, OpenAPI, REST APIs, JWT, role-based access' },
         { title: 'Scalability and performance', items: 'Vertical and horizontal scaling, distributed caching, load balancing, indexes, pagination' },
-        { title: 'AI', items: 'Spec-Driven Development (SDD) with Spec Kit, Harness Engineering, orchestration of agents and subagents, Claude Code, OpenAI Codex, OpenCode, Kiro, MCP, Context7, Serena, TestSprite, OpenAI and Gemini integration' },
+        { title: 'AI', items: 'Spec-Driven Development (SDD) with Spec Kit, Harness Engineering, orchestration of agents and subagents, Claude Code, OpenAI Codex, OpenCode, Kiro, MCP, Context7, Serena, TestSprite, OpenAI and Gemini integration, RAG, embeddings and fine-tuning' },
         { title: 'Backend', items: 'C#, .NET, ASP.NET Core, Entity Framework Core, Node.js, Fastify' },
         { title: 'Frontend', items: 'React, Next.js, TypeScript, Tailwind CSS, TanStack Query, shadcn/ui' },
         { title: 'Databases', items: 'PostgreSQL, SQL Server, MongoDB, MySQL, Supabase' },
@@ -1433,6 +1438,11 @@ const dictionaries: Record<string, Dictionary> = {
               title: 'AI only for what is left',
               desc: 'The model only steps in on ties the rules cannot settle, and its decision becomes a rule that can be audited.',
               tradeoff: 'rules created by the AI need monitoring.',
+            },
+            {
+              title: 'Embeddings evaluated and left for later',
+              desc: 'Embeddings with cosine similarity were evaluated for the ties and kept as a future alternative. They are cheaper and deterministic, but settle fewer cases: telling versions such as Comfortline and Highline apart is exactly what the calculation of the terms that distinguish the versions within each car family already does better.',
+              tradeoff: 'each query to the assistant costs more than it would with embeddings.',
             },
           ],
           result: 'Thousands of offers a day go through the new algorithm, and every decision can be audited.',
@@ -1789,7 +1799,7 @@ const dictionaries: Record<string, Dictionary> = {
         { topic: 'OpenAPI contract with a client generated by Orval', where: 'Work Order System and FIT.AI' },
         { topic: 'Database indexes and pagination', where: 'Work Order System, FIPE Matching and PIBLS Website' },
       ],
-      appliedExtra: 'I also have knowledge of vertical and horizontal scaling, distributed caching and load balancing.',
+      appliedExtra: 'I also have knowledge of vertical and horizontal scaling, distributed caching and load balancing, and of RAG, embeddings and fine-tuning of AI models.',
       proofTitle: 'Where this method has already run',
       proof: [
         {
