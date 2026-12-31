@@ -75,11 +75,11 @@ export function Header({ locale }: HeaderProps) {
         {/* Desktop Controls (Locale + Theme) */}
         <div className="flex items-center gap-2">
           {/* Language Switcher Pill */}
-          <div className="flex items-center border border-rule rounded-[4px] overflow-hidden font-mono text-[11px]">
+          <div className="flex h-9 items-stretch border border-rule rounded-[4px] overflow-hidden font-mono text-xs">
             <Link
               href={locale === 'pt-BR' ? pathname : pathname.replace('/en', '/pt-BR')}
               className={cn(
-                'px-2.5 py-1.5 transition-colors',
+                'flex items-center px-2.5 transition-colors',
                 locale === 'pt-BR'
                   ? 'bg-ink text-paper font-medium'
                   : 'text-ink-3 hover:text-ink'
@@ -91,7 +91,7 @@ export function Header({ locale }: HeaderProps) {
             <Link
               href={locale === 'en' ? pathname : pathname.replace('/pt-BR', '/en')}
               className={cn(
-                'px-2.5 py-1.5 transition-colors',
+                'flex items-center px-2.5 transition-colors',
                 locale === 'en'
                   ? 'bg-ink text-paper font-medium'
                   : 'text-ink-3 hover:text-ink'
@@ -111,7 +111,7 @@ export function Header({ locale }: HeaderProps) {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label={dict.header.menuToggleAria}
-            className="md:hidden size-[38px] flex items-center justify-center rounded-[4px] border border-rule bg-transparent text-ink hover:text-ink-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="md:hidden size-9 flex items-center justify-center rounded-[4px] border border-rule bg-transparent text-ink hover:text-ink-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {mobileMenuOpen ? (
               <X className="size-5 stroke-[1.5]" />

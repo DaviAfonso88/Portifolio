@@ -70,7 +70,7 @@ export default async function InfraestruturaPage({ params }: InfraestruturaPageP
           <section className="flex flex-col gap-6">
             <h2 className={sectionTitle}>{data.supportTitle}</h2>
             <div className="flex flex-col border-b border-rule">
-              <PositionEntry position={supportPosition} />
+              <PositionEntry position={supportPosition} headingLevel="h3" />
             </div>
           </section>
         )}
@@ -84,7 +84,7 @@ export default async function InfraestruturaPage({ params }: InfraestruturaPageP
             {data.operations.map((item) => (
               <li
                 key={item.title}
-                className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-2 md:gap-10 py-6 border-t border-rule items-baseline"
+                className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-2 md:gap-12 py-6 border-t border-rule items-baseline"
               >
                 <div className="flex flex-col gap-1">
                   <h3 className="text-[17px] font-semibold leading-[1.35] text-ink">{item.title}</h3>
@@ -102,7 +102,7 @@ export default async function InfraestruturaPage({ params }: InfraestruturaPageP
             {data.skills.map((group) => (
               <div
                 key={group.title}
-                className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-1 md:gap-10 py-5 border-t border-rule items-baseline"
+                className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-1 md:gap-12 py-5 border-t border-rule items-baseline"
               >
                 <dt className="text-[15px] font-semibold text-ink">{group.title}</dt>
                 <dd className="flex flex-col gap-1.5">
