@@ -18,7 +18,7 @@ export default async function ExperienciasPage({ params }: ExperienciasPageProps
 
         <div className="flex flex-col border-b border-rule">
           {dict.experiences.positions.map((pos) => (
-            <PositionEntry key={`${pos.company}-${pos.period}`} position={pos} />
+            <PositionEntry key={`${pos.company}-${pos.period}`} position={pos} headingLevel="h2" />
           ))}
         </div>
 

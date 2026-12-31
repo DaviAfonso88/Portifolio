@@ -25,7 +25,7 @@ export function ThemeToggle({ ariaLabel = 'Alternar tema claro/escuro' }: ThemeT
       type="button"
       onClick={toggleTheme}
       aria-label={ariaLabel}
-      className="size-[34px] flex items-center justify-center rounded-[4px] border border-rule bg-transparent text-ink-2 hover:text-ink hover:border-ink-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="size-9 flex items-center justify-center rounded-[4px] border border-rule bg-transparent text-ink-2 hover:text-ink hover:border-ink-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {mounted && resolvedTheme === 'dark' ? (
         <Sun className="size-[17px] stroke-[1.5]" />

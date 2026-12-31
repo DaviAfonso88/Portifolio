@@ -74,7 +74,7 @@ function BrowserFrame({
         width={media.width}
         height={media.height}
         alt={isCard ? '' : alt}
-        sizes={isCard ? '(min-width: 1024px) 320px, 90vw' : '(min-width: 1280px) 1180px, 100vw'}
+        sizes={isCard ? '(min-width: 768px) 520px, 90vw' : '(min-width: 1280px) 1180px, 100vw'}
         className={isCard ? 'min-h-0 w-full flex-1 object-cover object-top' : 'h-auto w-full'}
       />
     </div>
@@ -110,7 +110,7 @@ function PhoneFrame({
           width={media.width}
           height={media.height}
           alt={isCard ? '' : alt}
-          sizes={isCard ? '150px' : '270px'}
+          sizes={isCard ? '230px' : '270px'}
           className="h-auto w-full"
         />
       </div>

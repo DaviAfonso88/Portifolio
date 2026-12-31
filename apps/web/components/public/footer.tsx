@@ -9,7 +9,7 @@ export function Footer({ locale }: FooterProps) {
   const dict = getDictionary(locale);
 
   return (
-    <footer className="mt-auto border-t border-rule bg-paper px-5 md:px-20 py-11 pb-14 font-mono text-xs text-ink-2 leading-[1.9]">
+    <footer className="mt-auto border-t border-rule bg-paper px-5 md:px-20 py-12 pb-14 text-sm text-ink-2 leading-[1.7]">
       <div className="mx-auto max-w-[1180px] grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8">
         {/* Perfil & Atuação */}
         <div className="md:col-span-5 flex flex-col gap-1.5">
